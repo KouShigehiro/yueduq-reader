@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="YueDuq.App.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{ThemeResource AppBackgroundBrush}">
+
+    <ScrollViewer Padding="32,24,32,32">
+        <StackPanel
+            MaxWidth="720"
+            HorizontalAlignment="Left"
+            Spacing="20">
+
+            <TextBlock Text="设置" Style="{StaticResource PageTitleStyle}" />
+
+            <!-- 阅读偏好 -->
+            <Border Style="{StaticResource ShelfCardStyle}">
+                <StackPanel Spacing="18">
+                    <TextBlock Text="阅读偏好" Style="{StaticResource SectionTitleStyle}" />
+
+                    <StackPanel Spacing="8">
+                        <TextBlock
+                            Text="翻页方向"
+                            FontSize="14"
+                            Foreground="{ThemeResource AppForegroundBrush}" />
+                        <RadioButtons x:Name="TurnModeRadio" SelectionChanged="OnTurnModeChanged">
+                            <RadioButton Content="左右翻页（水平）" Tag="Horizontal" />
+                            <RadioButton Content="上下翻页（垂直）" Tag="Vertical" />
+                        </RadioButtons>
+                        <TextBlock
+                            Style="{StaticResource CaptionStyle}"
+                            Text="方向键随翻页方向自动生效：左右模式用 ← →，上下模式用 ↑ ↓；阅读器内也可随时切换。" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="8">
+                        <TextBlock
+                            Text="图片适配"
+                            FontSize="14"
+                            Foreground="{ThemeResource AppForegroundBrush}" />
+                        <RadioButtons x:Name="FitModeRadio" SelectionChanged="OnFitModeChanged">
+                            <RadioButton Content="对齐宽度（宽度铺满，可纵向滚动）" Tag="FitWidth" />
+                            <RadioButton Content="对齐高度（高度铺满，可横向滚动）" Tag="FitHeight" />
+                            <RadioButton Content="整页显示（宽度 + 高度兼顾）" Tag="FitPage" />
+                        </RadioButtons>
+                        <TextBlock
+                            Style="{StaticResource CaptionStyle}"
+                            Text="漫画长条页建议“对齐宽度”；整页显示适合按页浏览的 PDF。" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- 翻页快捷键 -->
+            <Border Style="{StaticResource ShelfCardStyle}">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="翻页快捷键" Style="{StaticResource SectionTitleStyle}" />
+
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <TextBlock
+                            Width="70"
+                            VerticalAlignment="Center"
+                            Foreground="{ThemeResource AppForegroundBrush}"
+                            Text="下一页" />
+                        <Button
+                            x:Name="NextKeyButton"
+                            MinWidth="150"
+                            Click="OnRecordNextKeyClick" />
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            Style="{StaticResource CaptionStyle}"
+                            Text="空格键固定为下一页" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <TextBlock
+                            Width="70"
+                            VerticalAlignment="Center"
+                            Foreground="{ThemeResource AppForegroundBrush}"
+                            Text="上一页" />
+                        <Button
+                            x:Name="PrevKeyButton"
+                            MinWidth="150"
+                            Click="OnRecordPrevKeyClick" />
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            Style="{StaticResource CaptionStyle}"
+                            Text="PageUp / 方向键默认可用" />
+                    </StackPanel>
+
+                    <TextBlock
+                        x:Name="RecordingHint"
+                        Foreground="#FF4CC2FF"
+                        Text="请按下新按键进行绑定…（Esc 取消）"
+                        Visibility="Collapsed" />
+
+                    <Button Click="OnResetKeysClick" Content="恢复默认按键" />
+                </StackPanel>
+            </Border>
+
+            <!-- 书库维护 -->
+            <Border Style="{StaticResource ShelfCardStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="书库维护" Style="{StaticResource SectionTitleStyle}" />
+                    <TextBlock
+                        Style="{StaticResource CaptionStyle}"
+                        TextWrapping="Wrap"
+                        Text="按文件名中的方括号标签自动归类：语言 [CN] 中文、[JP] 日文、[English] 英文等，版式 [Vert] 窄版、[Horiz] 宽版，内容 [Photo] 图片、[Manga] 漫画，分级 [R18] / [R18G]。新导入的书自动识别，此处可为已有书籍重新识别。" />
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Button
+                            x:Name="RebuildTagsButton"
+                            Click="OnRebuildTagsClick"
+                            Content="重新识别文件名分类" />
+                        <ProgressRing
+                            x:Name="RebuildTagsRing"
+                            Width="20"
+                            Height="20"
+                            IsActive="False"
+                            Visibility="Collapsed" />
+                    </StackPanel>
+                    <InfoBar x:Name="RebuildTagsInfo" IsClosable="True" Severity="Informational" />
+
+                    <TextBlock
+                        Margin="0,6,0,0"
+                        Style="{StaticResource CaptionStyle}"
+                        TextWrapping="Wrap"
+                        Text="更新书库：重新扫描全部内容源，把新文件加入书库，并同步磁盘上的变化（文件改名 / 移动后自动更新记录，保留阅读进度与收藏）。" />
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Button
+                            x:Name="UpdateLibraryButton"
+                            Click="OnUpdateLibraryClick"
+                            Content="更新书库" />
+                        <ProgressRing
+                            x:Name="UpdateLibraryRing"
+                            Width="20"
+                            Height="20"
+                            IsActive="False"
+                            Visibility="Collapsed" />
+                    </StackPanel>
+                    <InfoBar x:Name="UpdateLibraryInfo" IsClosable="True" Severity="Informational" />
+                </StackPanel>
+            </Border>
+
+            <!-- 关于 -->
+            <Border Style="{StaticResource ShelfCardStyle}">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="关于" Style="{StaticResource SectionTitleStyle}" />
+                    <TextBlock Text="Books 1.0.3" Style="{StaticResource SubtitleStyle}" />
+                    <TextBlock Text="KouShigehiro" Style="{StaticResource CaptionStyle}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

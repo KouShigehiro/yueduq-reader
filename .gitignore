@@ -1,0 +1,29 @@
+# .NET
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+publish/
+dist/
+artifacts/
+AppPackages/
+*.user
+*.suo
+*.pdb
+*.nupkg
+*.binlog
+
+# 打包输出
+installer/out/
+
+# 测试样例二进制（由 tools/make-testdata.ps1 生成，不入库）
+testdata/**/*.cbz
+testdata/**/*.pdf
+testdata/**/*.epub
+
+# IDE / OS
+.vs/
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\YueDuq.Core\YueDuq.Core.csproj" />
+    <ProjectReference Include="..\YueDuq.Data\YueDuq.Data.csproj" />
+    <ProjectReference Include="..\YueDuq.Formats\YueDuq.Formats.csproj" />
+  </ItemGroup>
+
+</Project>

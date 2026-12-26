@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F5F5F7" />
+            <SolidColorBrush x:Key="AppBackgroundSecondaryBrush" Color="#ECECEF" />
+            <SolidColorBrush x:Key="CardBackgroundBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="AppForegroundBrush" Color="#1D1D1F" />
+            <SolidColorBrush x:Key="SecondaryForegroundBrush" Color="#6E6E73" />
+            <SolidColorBrush x:Key="TertiaryForegroundBrush" Color="#9A9AA0" />
+            <SolidColorBrush x:Key="AppAccentBrush" Color="#0071E3" />
+            <SolidColorBrush x:Key="AppAccentForegroundBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="DividerBrush" Color="#E3E3E8" />
+            <SolidColorBrush x:Key="CoverShadowBrush" Color="#33000000" />
+            <SolidColorBrush x:Key="ReaderBackgroundBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="ReaderForegroundBrush" Color="#1D1D1F" />
+            <SolidColorBrush x:Key="HoverOverlayBrush" Color="#0F000000" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="AppBackgroundBrush" Color="#1C1C1E" />
+            <SolidColorBrush x:Key="AppBackgroundSecondaryBrush" Color="#2C2C2E" />
+            <SolidColorBrush x:Key="CardBackgroundBrush" Color="#2C2C2E" />
+            <SolidColorBrush x:Key="AppForegroundBrush" Color="#F5F5F7" />
+            <SolidColorBrush x:Key="SecondaryForegroundBrush" Color="#A1A1A6" />
+            <SolidColorBrush x:Key="TertiaryForegroundBrush" Color="#6E6E73" />
+            <SolidColorBrush x:Key="AppAccentBrush" Color="#0A84FF" />
+            <SolidColorBrush x:Key="AppAccentForegroundBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="DividerBrush" Color="#3A3A3C" />
+            <SolidColorBrush x:Key="CoverShadowBrush" Color="#66000000" />
+            <SolidColorBrush x:Key="ReaderBackgroundBrush" Color="#1C1C1E" />
+            <SolidColorBrush x:Key="ReaderForegroundBrush" Color="#E5E5EA" />
+            <SolidColorBrush x:Key="HoverOverlayBrush" Color="#14FFFFFF" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+</ResourceDictionary>

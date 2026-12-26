@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/YueDuq.App/YueDuq.App.csproj" />
+    <Project Path="src/YueDuq.Core/YueDuq.Core.csproj" />
+    <Project Path="src/YueDuq.Data/YueDuq.Data.csproj" />
+    <Project Path="src/YueDuq.Formats/YueDuq.Formats.csproj" />
+    <Project Path="src/YueDuq.Server/YueDuq.Server.csproj" />
+    <Project Path="src/YueDuq.Sources/YueDuq.Sources.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/YueDuq.Tests/YueDuq.Tests.csproj" />
+  </Folder>
+</Solution>

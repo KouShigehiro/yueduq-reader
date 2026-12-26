@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <!-- Books 阅读器安装包定义（per-user 安装，无需管理员权限）
+       注意：UpgradeCode 一经发布不可更改，否则无法覆盖升级。
+       ProductCode：同一版本内必须固定（避免多次打包生成不同产品并存，
+       导致文件互相锁定、卸载删不干净）；发布新版本时与 Version 一起更新为新 GUID。 -->
+  <Package
+      ProductCode="{86B33DED-891A-40C0-A588-19D18284EBEB}"
+      Name="Books"
+      Manufacturer="KouShigehiro"
+      Version="1.1.0"
+      UpgradeCode="7F5E2A31-9B4C-4D8E-A6F1-3C8D2E5B9A70"
+      Scope="perUser"
+      Language="1033"
+      Codepage="65001">
+
+    <SummaryInformation Description="Books 阅读器安装包（作者：KouShigehiro）" Manufacturer="KouShigehiro" />
+    <MajorUpgrade DowngradeErrorMessage="已安装更高版本的 Books，请先卸载后再安装。" />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="BooksIcon" SourceFile="$(IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="BooksIcon" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="Books" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppShortcutFolder" Name="Books" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="MainFeature" Title="Books" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+  </Package>
+
+  <Fragment>
+    <!-- 发布目录内的全部文件（脚本已移除调试符号） -->
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Files Include="$(PublishDir)\**" />
+    </ComponentGroup>
+  </Fragment>
+
+  <Fragment>
+    <!-- 开始菜单快捷方式 -->
+    <Component Id="StartMenuShortcut" Directory="AppShortcutFolder" Guid="A3C1D8E2-5B47-4F9A-8E6C-1D2B3A4C5E6F">
+      <Shortcut
+          Id="BooksStartMenuShortcut"
+          Name="Books"
+          Target="[INSTALLFOLDER]Books.exe"
+          WorkingDirectory="INSTALLFOLDER"
+          Icon="BooksIcon" />
+      <RemoveFolder Id="RemoveAppShortcutFolder" Directory="AppShortcutFolder" On="uninstall" />
+      <RegistryValue
+          Root="HKCU"
+          Key="Software\KouShigehiro\Books"
+          Name="StartMenuShortcut"
+          Type="integer"
+          Value="1"
+          KeyPath="yes" />
+    </Component>
+  </Fragment>
+
+  <Fragment>
+    <!-- 桌面快捷方式 -->
+    <Component Id="DesktopShortcut" Directory="DesktopFolder" Guid="C4F8A2D6-9E31-4B75-A0C8-72D5E6F1B3A9">
+      <Shortcut
+          Id="BooksDesktopShortcut"
+          Name="Books"
+          Target="[INSTALLFOLDER]Books.exe"
+          WorkingDirectory="INSTALLFOLDER"
+          Icon="BooksIcon" />
+      <RegistryValue
+          Root="HKCU"
+          Key="Software\KouShigehiro\Books"
+          Name="DesktopShortcut"
+          Type="integer"
+          Value="1"
+          KeyPath="yes" />
+    </Component>
+  </Fragment>
+</Wix>
